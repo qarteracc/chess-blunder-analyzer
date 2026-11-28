@@ -7,13 +7,13 @@ blunders cost me the most games.
 ## Why I built this
 
 My parents gave me a chess board and taught me how the pieces move, and my 2
-brothers and I played against each other and not for once turned the tv on that
-week. I then downloaded the chess app and my rating got taken down from 838 to 200
-when I first played online. It was a bad feeling. Many of those were when I was
-slacking off or when I left early, and I'm not familiar with many strategies. This
-tool I created is used to discover what I'm doing incorrect and to enhance my elo.
-I found that over half of the mistakes I made were simply to leave pieces where they
-could be taken for free.
+brothers and I played against each other and didn't turn the TV on once that week.
+Then I downloaded the chess app and started playing online, and over the next few
+years my rating dropped from 838 to around 200. It was a bad feeling. Many of those
+games were when I was slacking off or left early, and I'm not familiar with many
+strategies. I built this tool to find out what I'm doing wrong and to raise my Elo.
+I found that over half of my mistakes were just leaving pieces where they could be
+taken for free.
 
 ## Results from my games
 
