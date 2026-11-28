@@ -6,11 +6,11 @@ blunders cost me the most games.
 
 ## Results from my games
 
-93 games, 2,120 of my moves, 124 blunders.
+93 games, 2,120 of my moves, 144 blunders.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/blunders-dark.png">
-  <img alt="Stacked bar chart of blunders per game by year: about 1.4 in 2023, 1.2 in 2025, 1.3 in 2026. Hanging a piece is the largest part every year, about 0.7 per game." src="docs/blunders-light.png">
+  <img alt="Stacked bar chart of blunders per game by year: about 1.7 in 2023, 1.4 in 2025, 1.5 in 2026. Hanging a piece is the largest part every year, about 0.8 to 0.9 per game." src="docs/blunders-light.png">
 </picture>
 
 <picture>
@@ -20,16 +20,16 @@ blunders cost me the most games.
 
 | Year | Games | Blunders per game | Hung a piece | Missed a capture | Walked into mate | Missed mate | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 2023 | 27 | 1.44 | 0.74 | 0.15 | 0.15 | 0.04 | 0.37 |
-| 2025 | 28 | 1.21 | 0.71 | 0.18 | 0.04 | 0.04 | 0.25 |
-| 2026 | 37 | 1.32 | 0.76 | 0.24 | 0.05 | 0.11 | 0.16 |
+| 2023 | 27 | 1.67 | 0.85 | 0.26 | 0.11 | 0.00 | 0.44 |
+| 2025 | 28 | 1.43 | 0.79 | 0.21 | 0.04 | 0.04 | 0.36 |
+| 2026 | 37 | 1.54 | 0.89 | 0.24 | 0.03 | 0.11 | 0.27 |
 
 *2024 is left out because it has only one game.*
 
 **What the numbers show:**
 
 - **Hanging pieces is my biggest problem, and it hasn't changed.** It's more than
-  half of all my blunders, about 0.7 per game in every year.
+  half of all my blunders, about 0.8 to 0.9 per game in every year.
 - **My blunder rate stayed about the same while my rating dropped** from 838 to
   around 200. Fewer blunders overall isn't where my rating went.
 - **Missed mates went up in 2026.** In one game I played `d4` when `Qxf7#` was
@@ -110,3 +110,6 @@ just the 5 most recent games first.
 - The blunder types are simple rules, not real chess understanding. A
   "hung a piece" might really be a missed tactic that loses a piece two moves later.
 - 93 games is a small sample. One bad week can move a year's numbers.
+- Different Stockfish versions judge some positions differently. On the same
+  93 games, an older version found 124 blunders instead of 144, but the main
+  pattern was the same: hanging pieces was more than half of them.
