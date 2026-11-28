@@ -46,9 +46,13 @@ PIECE_VALUES = {
 # We turn that into a huge score so the math below still works.
 MATE_SCORE = 10000
 
-CSV_COLUMNS = [
+BLUNDER_COLUMNS = [
     "date", "time_control", "color", "opponent", "result", "move_number",
     "played", "best", "win_before", "win_after", "drop", "category", "link",
+]
+
+GAME_COLUMNS = [
+    "date", "time_class", "color", "my_rating", "outcome", "my_moves", "blunders", "link",
 ]
 
 
@@ -196,7 +200,7 @@ def analyze_game(engine, game, username, depth):
             # second search (one move deeper into the game) scores it lower.
             if drop >= BLUNDER_DROP and move != before["best"]:
                 blunders.append({
-                    "date": headers.get("UTCDate", headers.get("Date", "?")).replace(".", "-"),
+                    "date": game_date(headers),
                     "time_control": headers.get("TimeControl", "?"),
                     "color": "white" if my_color == chess.WHITE else "black",
                     "opponent": opponent,
@@ -235,6 +239,64 @@ def load_games(username, limit):
     if limit:
         games = games[-limit:]
     return games
+
+
+def game_date(headers):
+    """Game date as YYYY-MM-DD."""
+    return headers.get("UTCDate", headers.get("Date", "?")).replace(".", "-")
+
+
+def time_class(time_control):
+    """
+    Turn a PGN TimeControl like "600" or "180+2" into chess.com's category.
+    chess.com estimates game length as base time + 40 moves of increment.
+    """
+    if "/" in time_control:  # daily games look like "1/86400"
+        return "daily"
+    try:
+        base, _, increment = time_control.partition("+")
+        seconds = int(base) + 40 * int(increment or 0)
+    except ValueError:
+        return "unknown"
+    if seconds < 180:
+        return "bullet"
+    if seconds < 600:
+        return "blitz"
+    return "rapid"
+
+
+def game_summary(game, username, my_moves, blunder_count):
+    """One row describing a whole game, used for the over-time report."""
+    headers = game.headers
+    i_am_white = headers.get("White", "").lower() == username
+    result = headers.get("Result", "*")
+
+    if result == "1/2-1/2":
+        outcome = "draw"
+    elif result == ("1-0" if i_am_white else "0-1"):
+        outcome = "win"
+    elif result in ("1-0", "0-1"):
+        outcome = "loss"
+    else:
+        outcome = "unfinished"
+
+    return {
+        "date": game_date(headers),
+        "time_class": time_class(headers.get("TimeControl", "")),
+        "color": "white" if i_am_white else "black",
+        "my_rating": headers.get("WhiteElo" if i_am_white else "BlackElo", ""),
+        "outcome": outcome,
+        "my_moves": my_moves,
+        "blunders": blunder_count,
+        "link": headers.get("Link", ""),
+    }
+
+
+def write_csv(path, columns, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 # ---------------------------------------------------------------- output
@@ -287,12 +349,14 @@ def main():
         sys.exit(f"Couldn't start Stockfish at {engine_path}: {error}")
 
     all_blunders = []
+    game_rows = []
     move_count = 0
     games_done = 0
     try:
         for game in games:
             blunders, my_moves = analyze_game(engine, game, username, args.depth)
             all_blunders.extend(blunders)
+            game_rows.append(game_summary(game, username, my_moves, len(blunders)))
             move_count += my_moves
             games_done += 1
             print(f"Game {games_done}/{len(games)}: {len(blunders)} blunders")
@@ -303,14 +367,15 @@ def main():
         engine.quit()
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    out_path = RESULTS_DIR / f"{username}_blunders.csv"
-    with open(out_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
-        writer.writeheader()
-        writer.writerows(all_blunders)
+    blunders_path = RESULTS_DIR / f"{username}_blunders.csv"
+    games_path = RESULTS_DIR / f"{username}_games.csv"
+    write_csv(blunders_path, BLUNDER_COLUMNS, all_blunders)
+    write_csv(games_path, GAME_COLUMNS, game_rows)
 
     print_summary(all_blunders, games_done, move_count)
-    print(f"\nFull list saved to {out_path}")
+    print(f"\nEvery blunder saved to {blunders_path}")
+    print(f"One row per game saved to {games_path}")
+    print(f"Next: python report.py {username}")
 
 
 if __name__ == "__main__":
