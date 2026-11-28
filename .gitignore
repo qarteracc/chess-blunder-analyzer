@@ -3,8 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 
-# Downloaded games (re-create them with fetch_games.py)
+# Downloaded games and analysis output (re-create them by running the scripts)
 games/
+results/
 
 # Stockfish engine download (too big for git, and not our code)
 stockfish/
