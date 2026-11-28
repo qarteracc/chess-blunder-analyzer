@@ -4,6 +4,16 @@ A Python tool that downloads my chess.com games, runs every move through the
 [Stockfish](https://stockfishchess.org/) chess engine, and finds which kinds of
 blunders cost me the most games.
 
+## Why I built this
+
+My parents bought me a chess board and taught me how the pieces move, and my two
+brothers and I kept playing against each other, which finally got us away from the
+TV. When I started playing online, my rating dropped from 838 to around 200. That
+felt really bad. A lot of those games were me slacking off or leaving early, and I
+also don't know many strategies. I built this tool to find out what I'm doing wrong
+and to raise my rating. It turned out more than half of my blunders are just leaving
+pieces where they can be taken for free.
+
 ## Results from my games
 
 93 games, 2,120 of my moves, 144 blunders.
