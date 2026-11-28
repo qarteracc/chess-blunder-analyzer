@@ -48,8 +48,10 @@ blunders cost me the most games.
    python -m pip install -r requirements.txt
    ```
 
-4. Download Stockfish from [stockfishchess.org/download](https://stockfishchess.org/download/),
-   open the zip, and drag the `stockfish` folder inside it into this project folder.
+4. Download Stockfish, the free chess engine that does the actual move
+   analysis, from [stockfishchess.org/download](https://stockfishchess.org/download/).
+   Right-click the zip and choose **Extract All**. The script finds it in your
+   Downloads folder or in this project folder.
 
 ### Run it
 

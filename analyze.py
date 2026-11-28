@@ -68,16 +68,19 @@ def find_stockfish(user_path):
     if on_path:
         return on_path
 
-    # 2. Did the user unzip the Windows download into a stockfish/ folder here?
-    for exe in Path("stockfish").rglob("stockfish*"):
-        if exe.is_file() and exe.suffix in (".exe", ""):
-            return str(exe)
+    # 2. Was the Windows download unzipped into this project folder or into
+    #    Downloads? The zip unpacks into folders named stockfish..., so look
+    #    inside any of those.
+    for folder in (Path("."), Path.home() / "Downloads"):
+        for exe in folder.glob("stockfish*/**/stockfish*"):
+            if exe.is_file() and exe.suffix in (".exe", ""):
+                return str(exe)
 
     sys.exit(
         "Couldn't find Stockfish.\n"
-        "Download it from https://stockfishchess.org/download and put the\n"
-        "'stockfish' folder from the zip inside this project folder,\n"
-        "or pass its location with --engine PATH."
+        "Download it from https://stockfishchess.org/download, then right-click\n"
+        "the zip and choose 'Extract All'. Leave it in Downloads or move it into\n"
+        "this project folder. Or pass its location with --engine PATH."
     )
 
 
